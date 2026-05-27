@@ -1,0 +1,28 @@
+.adminLayout {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--color-bg-primary);
+}
+
+.mainContent {
+  flex: 1;
+  padding: var(--spacing-xl);
+  overflow-y: auto;
+  height: 100vh;
+}
+
+.contentContainer {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+  .adminLayout {
+    flex-direction: column;
+  }
+  
+  .mainContent {
+    padding: var(--spacing-md);
+    height: auto;
+  }
+}

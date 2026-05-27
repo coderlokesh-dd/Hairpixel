@@ -1,0 +1,221 @@
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.bgImage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.bgImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.05);
+  animation: heroZoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1.05); }
+  to { transform: scale(1.15); }
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 10, 10, 0.4) 0%,
+    rgba(10, 10, 10, 0.6) 40%,
+    rgba(10, 10, 10, 0.85) 100%
+  );
+  z-index: 1;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  padding-bottom: var(--spacing-2xl);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+
+.heroContent.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tagline {
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--color-accent);
+  margin-bottom: var(--spacing-md);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tagline::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: var(--color-accent);
+}
+
+.headline {
+  font-size: var(--fs-hero);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: var(--spacing-lg);
+  color: var(--color-text-primary);
+}
+
+.headlineAccent {
+  color: var(--color-text-primary);
+  position: relative;
+}
+
+.headlineAccent::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--color-accent);
+  opacity: 0.6;
+}
+
+.infoRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-lg);
+  flex-wrap: wrap;
+}
+
+.infoItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.infoIcon {
+  color: var(--color-accent);
+  font-size: 1.2rem;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.infoText {
+  font-size: var(--fs-small);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+/* Scroll Indicator */
+.scrollIndicator {
+  position: absolute;
+  bottom: var(--spacing-lg);
+  right: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.scrollLine {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, var(--color-accent), transparent);
+  animation: scrollPulse 2s ease infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 1; height: 50px; }
+  50% { opacity: 0.5; height: 35px; }
+}
+
+.scrollText {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-text-muted);
+  writing-mode: vertical-rl;
+}
+
+/* Straight Marquee */
+.marqueeWrapper {
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: var(--spacing-sm);
+  pointer-events: auto;
+  position: relative;
+  margin-left: -10px; /* Slight offset to align with text */
+}
+
+.customMarquee {
+  fill: var(--color-accent) !important;
+  font-size: clamp(1.5rem, 4vw, 3rem) !important;
+  font-family: var(--font-heading) !important;
+  opacity: 0.9;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero {
+    min-height: 100svh;
+    align-items: center; /* Center the text block vertically to balance space */
+  }
+
+  .heroContent {
+    padding-bottom: 0;
+    margin-top: 60px; /* Offset for navbar */
+  }
+
+  .marqueeWrapper {
+    position: relative;
+    top: auto;
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .headline {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .infoRow {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .scrollIndicator {
+    display: none;
+  }
+
+  .heroContent {
+    padding-bottom: var(--spacing-xl);
+  }
+}
+
+@media (max-width: 480px) {
+  .headline {
+    font-size: clamp(1.6rem, 7vw, 2.2rem);
+  }
+
+  .tagline {
+    font-size: 0.7rem;
+  }
+}

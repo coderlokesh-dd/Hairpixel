@@ -1,0 +1,262 @@
+================================================================================
+                    HAIR PIXEL — PREMIUM SALON WEBSITE
+                         Project Summary & Guide
+================================================================================
+
+PROJECT OVERVIEW
+----------------
+A premium, dark-themed salon website built with Next.js 16 (App Router).
+Features a homepage with 7 sections and a standalone Products page for
+affiliate product showcase. Fully responsive for mobile, tablet, and desktop.
+
+Tech Stack: Next.js 16, React, Vanilla CSS (CSS Modules), React Icons
+Fonts: Oswald (headings) + Inter (body) via Google Fonts
+Theme: Dark (#0a0a0a) with red accent (#e53935)
+
+
+================================================================================
+HOW TO RUN
+================================================================================
+
+  cd hair-pixel
+  npm install        (if first time)
+  npm run dev        (starts dev server)
+
+  Homepage:  http://localhost:3000
+  Products:  http://localhost:3000/products
+
+
+================================================================================
+PROJECT STRUCTURE
+================================================================================
+
+hair-pixel/
+├── public/
+│   ├── hero-bg.png                  — Hero section background
+│   ├── about-barber.png             — About section image
+│   ├── team-bg.png                  — Team section background
+│   ├── blog-haircut.png             — Blog card image 1
+│   ├── blog-styling.png             — Blog card image 2
+│   ├── blog-beard.png               — Blog card image 3
+│   └── products/                    — Product images (11 total)
+│       ├── shampoo.png
+│       ├── conditioner.png
+│       ├── serum.png
+│       ├── hairoil.png
+│       ├── facewash.png
+│       ├── hairmask.png
+│       ├── stylinggel.png
+│       ├── moisturizer.png
+│       ├── heatprotect.png
+│       ├── beardoil.png
+│       └── haircolor.png
+│
+├── src/
+│   ├── app/
+│   │   ├── globals.css              — Design system (colors, fonts, animations)
+│   │   ├── layout.js                — Root layout with fonts & SEO metadata
+│   │   ├── page.js                  — Homepage (composes all sections)
+│   │   └── products/
+│   │       ├── layout.js            — Products page SEO metadata
+│   │       ├── page.js              — Products page (search, filter, grid)
+│   │       └── products.module.css  — Products page styles
+│   │
+│   ├── components/
+│   │   ├── Navbar/
+│   │   │   ├── Navbar.jsx           — Sticky navbar + mobile hamburger drawer
+│   │   │   └── Navbar.module.css
+│   │   ├── Hero/
+│   │   │   ├── Hero.jsx             — Full-viewport hero with animations
+│   │   │   └── Hero.module.css
+│   │   ├── About/
+│   │   │   ├── About.jsx            — About section with stats
+│   │   │   └── About.module.css
+│   │   ├── Services/
+│   │   │   ├── Services.jsx         — 6 service cards grid
+│   │   │   └── Services.module.css
+│   │   ├── Team/
+│   │   │   ├── Team.jsx             — Team info + opening hours
+│   │   │   └── Team.module.css
+│   │   ├── Blog/
+│   │   │   ├── Blog.jsx             — 3 blog post cards
+│   │   │   └── Blog.module.css
+│   │   ├── Footer/
+│   │   │   ├── Footer.jsx           — Footer with newsletter
+│   │   │   └── Footer.module.css
+│   │   └── ProductCard/
+│   │       ├── ProductCard.jsx      — Reusable product card component
+│   │       └── ProductCard.module.css
+│   │
+│   └── data/
+│       └── products.js              — 12 products, 6 categories
+│
+├── package.json
+└── next.config.mjs
+
+
+================================================================================
+HOMEPAGE SECTIONS
+================================================================================
+
+1. NAVBAR
+   - Fixed/sticky with glassmorphism effect on scroll
+   - Links: Home, About, Services, Products, Gallery, Blog, Contact
+   - Red "Book Now" CTA button
+   - Hamburger menu with slide-in drawer on mobile (<900px)
+   - Active state highlighting for Products page
+
+2. HERO SECTION
+   - Full viewport height with dark background image
+   - Slow zoom animation on background
+   - Gradient overlay (top to bottom)
+   - Headline: "WE WILL KEEP YOU AN IMPECCABLE LOOK"
+   - Address and phone number with icons
+   - Navigation arrows (hidden on mobile)
+   - Scroll indicator animation
+
+3. ABOUT SECTION
+   - Large watermark text ("HAIR PIXEL") in background
+   - Left: Barber image with decorative red border
+   - Right: Heading, description, stats (Since 2015, 1000+ Clients)
+   - "Learn More" button
+   - Intersection Observer fade-in animation
+
+4. SERVICES SECTION (6 cards)
+   - Haircut (scissors icon)
+   - Trimming (razor icon)
+   - Shave (beard icon)
+   - Grooming (comb icon)
+   - Hair Colouring (color lens icon)
+   - Hair Styling (hair strands icon)
+   - Each card: icon, title, description, "Read More" link
+   - Hover effects: top red line reveal, icon rotation, card lift
+   - 3-column grid → 2 → 1 (responsive)
+
+5. TEAM & OPENING HOURS
+   - Split panel layout
+   - Left: Team background image, overlay, heading, mini schedule, "Book Now"
+   - Right: Opening hours table with dotted separators
+   - Hours: Mon-Fri 9am-7:30pm, Sat 9am-5pm, Sun Closed
+
+6. BLOG SECTION (3 cards)
+   - Card 1: "5 Advantages Why You Should Visit Barbershop"
+   - Card 2: "Popular Cosmetics for Hair Styling"
+   - Card 3: "Features of Beard and Moustache Care"
+   - Image zoom on hover, category badges, date display
+   - 3-column grid → 2 → 1 (responsive)
+
+7. FOOTER
+   - Column 1: Logo, address, email, social icons (Facebook, Twitter, Instagram, YouTube)
+   - Column 2: Phone number, quick links
+   - Column 3: Newsletter subscription form
+   - Copyright bar at bottom
+   - 3 → 2 → 1 column (responsive)
+
+
+================================================================================
+PRODUCTS PAGE (/products)
+================================================================================
+
+PAGE HEADER
+   - Breadcrumb: Home / Products
+   - Title: "Products We Use"
+   - Subtitle explaining salon-grade affiliate products
+   - Stats: 12 Products, 6 Categories
+
+SEARCH & FILTER
+   - Real-time search bar (filters by name and description)
+   - Category pills on desktop (clickable filter buttons)
+   - Category dropdown on mobile (<900px)
+   - Categories: All, Hair Care, Skin Care, Hair Serums,
+     Shampoos, Conditioners, Professional Salon Products
+   - Results count display
+
+PRODUCT GRID (12 products)
+   - 4-column grid → 3 → 2 → 1 (responsive)
+
+   Each product card includes:
+   - "Used In Our Salon" red badge
+   - Amazon/Flipkart platform tag
+   - Product image (lazy loaded, zoom on hover)
+   - Category label
+   - Product name
+   - Description (3-line clamp)
+   - Star rating (with half-star support)
+   - Price display
+   - "Buy Now" button (opens affiliate link in new tab)
+
+PRODUCTS LIST:
+   1.  Pro Keratin Shampoo          — ₹1,299 — Shampoos — Amazon
+   2.  Hydra Silk Conditioner       — ₹1,149 — Conditioners — Flipkart
+   3.  Repair & Shine Hair Serum    — ₹899   — Hair Serums — Amazon
+   4.  Moroccan Argan Hair Oil      — ₹1,499 — Hair Care — Amazon
+   5.  Charcoal Deep Face Wash      — ₹649   — Skin Care — Flipkart
+   6.  Intensive Repair Hair Mask   — ₹1,799 — Hair Care — Amazon
+   7.  Matte Finish Styling Gel     — ₹749   — Professional — Flipkart
+   8.  Hydra Glow Moisturizer       — ₹999   — Skin Care — Amazon
+   9.  Thermal Shield Heat Protectant — ₹1,099 — Professional — Amazon
+   10. Royal Beard Oil              — ₹799   — Skin Care — Flipkart
+   11. Pro Color Hair Dye           — ₹1,399 — Professional — Amazon
+   12. Biotin Growth Serum          — ₹1,249 — Hair Serums — Flipkart
+
+IMPORTANT NOTES:
+   - No cart, checkout, or payment functionality
+   - "Buy Now" redirects to Amazon/Flipkart (affiliate links)
+   - Links open in new tab (target="_blank")
+   - Affiliate disclaimer at page bottom
+
+EMPTY STATE
+   - Shown when search/filter returns no results
+   - Displays search icon, message, and "Clear Filters" button
+
+
+================================================================================
+DESIGN SYSTEM
+================================================================================
+
+COLORS:
+   Primary Background:   #0a0a0a
+   Secondary Background: #111111
+   Card Background:      #1a1a1a
+   Card Hover:           #222222
+   Accent (Red):         #e53935
+   Accent Hover:         #c62828
+   Text Primary:         #ffffff
+   Text Secondary:       #b0b0b0
+   Text Muted:           #666666
+   Border:               #2a2a2a
+
+FONTS:
+   Headings: Oswald (300-700 weight)
+   Body:     Inter (300-700 weight)
+
+RESPONSIVE BREAKPOINTS:
+   Desktop:  > 1100px (4-col products, full nav)
+   Laptop:   900-1100px (3-col products)
+   Tablet:   600-900px (2-col, hamburger menu)
+   Mobile:   < 600px (1-col, stacked layout)
+   Small:    < 480px (reduced font sizes)
+
+ANIMATIONS:
+   - fadeInUp: scroll reveal for sections
+   - heroZoom: slow background image zoom
+   - drawerSlide: mobile menu items entrance
+   - scrollPulse: hero scroll indicator
+   - Intersection Observer triggers on all cards
+
+
+================================================================================
+BUILD & VERIFICATION
+================================================================================
+
+Build Command:  npm run build
+Build Result:   Compiled successfully in 6.2s
+Routes:         / , /_not-found , /products
+Static Pages:   5/5 generated successfully
+Dev Server:     http://localhost:3000
+
+
+================================================================================
+                         © 2026 Hair Pixel
+                       All Rights Reserved
+================================================================================
