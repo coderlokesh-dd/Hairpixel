@@ -8,6 +8,7 @@ import ServicesEditor from "@/components/admin/ServicesEditor";
 import HoursEditor from "@/components/admin/HoursEditor";
 import BlogEditor from "@/components/admin/BlogEditor";
 import ProductsEditor from "@/components/admin/ProductsEditor";
+import StylistsEditor from "@/components/admin/StylistsEditor";
 import SiteSettingsEditor from "@/components/admin/SiteSettingsEditor";
 import styles from "./admin.module.css";
 
@@ -28,6 +29,8 @@ export default function AdminPage() {
         return <BlogEditor />;
       case "products":
         return <ProductsEditor />;
+      case "stylists":
+        return <StylistsEditor />;
       case "settings":
         return <SiteSettingsEditor />;
       default:

@@ -7,7 +7,8 @@ import {
   FiFileText, 
   FiShoppingBag,
   FiSettings,
-  FiArrowLeft
+  FiArrowLeft,
+  FiUsers
 } from "react-icons/fi";
 import styles from "./AdminSidebar.module.css";
 
@@ -18,6 +19,7 @@ const tabs = [
   { id: "hours", label: "Opening Hours", icon: <FiClock /> },
   { id: "blog", label: "Blog Posts", icon: <FiFileText /> },
   { id: "products", label: "Products", icon: <FiShoppingBag /> },
+  { id: "stylists", label: "Stylists", icon: <FiUsers /> },
   { id: "settings", label: "Site Settings", icon: <FiSettings /> },
 ];
 

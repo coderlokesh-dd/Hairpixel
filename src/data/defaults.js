@@ -275,6 +275,12 @@ export const defaultData = {
       platform: "Flipkart",
     },
   ],
+  stylists: [
+    { id: "st1", name: "Alex Parker", image: "https://i.pravatar.cc/150?img=11", number: "+1 234 567 8901", experience: "5 years", isLoggedIn: true },
+    { id: "st2", name: "Jordan Lee", image: "https://i.pravatar.cc/150?img=12", number: "+1 234 567 8902", experience: "3 years", isLoggedIn: false },
+    { id: "st3", name: "Casey Smith", image: "https://i.pravatar.cc/150?img=33", number: "+1 234 567 8903", experience: "8 years", isLoggedIn: true },
+    { id: "st4", name: "Taylor Swift", image: "https://i.pravatar.cc/150?img=44", number: "+1 234 567 8904", experience: "2 years", isLoggedIn: false },
+  ],
 };
 
 export const categories = [

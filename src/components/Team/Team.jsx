@@ -7,7 +7,9 @@ import styles from "./Team.module.css";
 export default function Team() {
   const sectionRef = useRef(null);
   const { siteData } = useSiteContext();
-  const { team, hours } = siteData;
+  const { team, hours, stylists = [] } = siteData;
+
+  const availableStylists = stylists.filter((s) => s.isLoggedIn);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -26,7 +28,7 @@ export default function Team() {
   }, []);
 
   return (
-    <section className={styles.team} id="gallery" ref={sectionRef}>
+    <section className={styles.team} id="team" ref={sectionRef}>
       <div className={styles.splitGrid}>
         {/* Left Panel */}
         <div className={styles.leftPanel}>
@@ -93,6 +95,49 @@ export default function Team() {
                   </span>
                 </div>
               ))}
+            </div>
+
+            <div className={styles.stylistSection}>
+              <h3 className={styles.stylistTitle}>Available stylist</h3>
+              {availableStylists.length > 0 ? (
+                <ul className={styles.stylistList}>
+                  {availableStylists.map((stylist) => (
+                    <li key={stylist.id} className={styles.stylistItem}>
+                      <div className={styles.stylistImageContainer}>
+                        {stylist.image ? (
+                          <img
+                            src={stylist.image}
+                            alt={stylist.name}
+                            className={styles.stylistImage}
+                          />
+                        ) : (
+                          <div className={styles.stylistImagePlaceholder}>
+                            {stylist.name.charAt(0)}
+                          </div>
+                        )}
+                        <span className={styles.statusDot}></span>
+                      </div>
+                      
+                      <div className={styles.stylistInfo}>
+                        <span className={styles.stylistName}>{stylist.name}</span>
+                        <div className={styles.stylistMeta}>
+                          {stylist.number && (
+                            <span className={styles.stylistNumber}>{stylist.number}</span>
+                          )}
+                          {stylist.number && stylist.experience && (
+                            <span className={styles.metaSeparator}>•</span>
+                          )}
+                          {stylist.experience && (
+                            <span className={styles.stylistExperience}>{stylist.experience} exp</span>
+                          )}
+                        </div>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className={styles.noStylists}>No stylists available right now.</p>
+              )}
             </div>
           </div>
         </div>

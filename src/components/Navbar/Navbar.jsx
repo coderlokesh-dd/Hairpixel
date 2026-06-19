@@ -11,7 +11,7 @@ const navLinks = [
   { label: "About", href: "/#about", isHash: true },
   { label: "Services", href: "/#services", isHash: true },
   { label: "Products", href: "/products", isHash: false },
-  { label: "Gallery", href: "/#gallery", isHash: true },
+  { label: "Team", href: "/#team", isHash: true },
   { label: "Blog", href: "/#blog", isHash: true },
   { label: "Contact", href: "/#contact", isHash: true },
 ];
